@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   sync:
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON(vars.CI_RUNS_ON || '"ubuntu-latest"') }}  # mac-ci: Mac VM runners when CI_RUNS_ON is set, else GitHub-hosted
     permissions:
       contents: write
       pull-requests: write
